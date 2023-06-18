@@ -28,6 +28,9 @@ helm install customer-api-chart ./ -n customer-api-helm
 [home]
 curl customer-api.poc.com
 
+[Initialize Database]
+kubectl exec -i mysql-set-0 -- <user>-u root -p<pwd> < db.sql
+
 [Users List]
 curl customer-api.poc.com/api/users
 
