@@ -22,7 +22,26 @@ vi /etc/hosts (add below content to this file)
 cd customer-api-chart/
 oc create namespace customer-api-helm
 helm install customer-api-chart ./ -n customer-api-helm
+```
+### Access apis using CURL commands
+```
+[home]
 curl customer-api.poc.com
+
+[Users List]
+curl customer-api.poc.com/api/users
+
+[Create User]
+curl -H "Content-Type: application/json" -X POST -d '{ "user" : { "name":"User-1","surname":"Test-1", "address":"GOA-1", "dob":"01/0/1000"}}' customer-api.poc.com/api/user
+
+[Update user]
+curl -H "Content-Type: application/json" -X PUT -d '{ "user" : { "name":"User-2","surname":"Test-2", "address":"GOA-2-Update", "dob":"01/0/1000"}}' customer-api.poc.com/api/user/2
+
+[Delete User]
+curl -X DELETE customer-api.poc.com/api/user/1
+
+[Upload file]
+curl -X POST -H "Content-Type: multipart/form-data" -F 'file=@"./Untitled.txt"' http://customer-api.poc.com/api/upload_file
 ```
 
 ## 5. Dry run to test chart changes.
